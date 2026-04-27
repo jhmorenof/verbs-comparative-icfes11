@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>English Vocab Master · Grado 11° · I.E. José María Herrán</title>
+<style>
+/* ═══════════════════════════════════
+   PALETA: I.E. JOSÉ MARÍA HERRÁN
+   azul · naranja · negro · blanco
+═══════════════════════════════════ */
+:root{
+  --azul:    #1d4ed8;
+  --azul-d:  #1e3a8a;
+  --azul-l:  #93c5fd;
+  --azul-xl: #dbeafe;
+  --naranja: #f97316;
+  --nar-d:   #c2410c;
+  --nar-l:   #fed7aa;
+  --negro:   #060912;
+  --negro2:  #0d1426;
+  --negro3:  #111f3a;
+  --negro4:  #162844;
+  --borde:   #1e3a6e;
+  --blanco:  #f8faff;
+  --texto:   #e8f0ff;
+  --apagado: #4a6898;
+  --dim:     #7a9acc;
+  --ok:      #22c55e;
+  --error:   #ef4444;
+  --r: 10px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:15px}
+body{
+  background:var(--negro);
+  color:var(--texto);
+  font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+  min-height:100vh;
+}
+body::before{
+  content:'';position:fixed;inset:0;
+  background:
+    radial-gradient(ellipse 80% 40% at 10% 0%,rgba(29,78,216,.18) 0%,transparent 60%),
+    radial-gradient(ellipse 60% 35% at 90% 100%,rgba(249,115,22,.12) 0%,transparent 60%);
+  pointer-events:none;z-index:0;
+}
+.wrap{position:relative;z-index:1}
+
+/* ─── CONTENEDOR CENTRADO ─────── */
+.outer{max-width:960px;margin:0 auto}
+
+/* ══════════════════════════════════
+   CABECERA PRINCIPAL
+══════════════════════════════════ */
+.hdr{
+  background:linear-gradient(135deg,var(--azul-d) 0%,#1a33aa 100%);
+  border-bottom:3px solid var(--naranja);
+  padding:.9rem 1.25rem .75rem;
+  position:sticky;top:0;z-index:50;
+}
+.hdr-inner{max-width:960px;margin:0 auto;display:flex;flex-direction:column;gap:.7rem}
+.logo-row{display:flex;align-items:center;gap:.85rem}
+.logo-icon{font-size:2.1rem;line-height:1;filter:drop-shadow(0 0 10px rgba(249,115,22,.7))}
+.logo-main{
+  font-family:Georgia,'Times New Roman',serif;
+  font-size:1.55rem;font-weight:700;color:#fff;
+  letter-spacing:.05em;line-height:1.1;
+  text-shadow:0 2px 10px rgba(0,0,0,.5);
+}
+.logo-main em{color:var(--naranja);font-style:normal}
+.logo-sub{font-size:.67rem;color:rgba(255,255,255,.65);letter-spacing:.12em;text-transform:uppercase;margin-top:.2rem}
+.logo-badge{
+  margin-left:auto;background:var(--naranja);color:#fff;
+  font-size:.62rem;font-weight:700;letter-spacing:.08em;
+  padding:.28rem .7rem;border-radius:20px;white-space:nowrap;text-transform:uppercase;
+  box-shadow:0 2px 8px rgba(249,115,22,.4);
+}
+.sec-tabs{display:flex;gap:.5rem}
+.stab{
+  flex:1;max-width:280px;
+  display:flex;align-items:center;justify-content:center;gap:.4rem;
+  padding:.45rem .9rem;border-radius:var(--r);
+  border:2px solid rgba(255,255,255,.2);
+  background:rgba(255,255,255,.07);
+  color:rgba(255,255,255,.55);
+  font-size:.78rem;font-weight:600;cursor:pointer;transition:all .2s;
+}
+.stab .ti{font-size:1rem}
+.stab.av{background:var(--azul);border-color:var(--azul-l);color:#fff;box-shadow:0 0 14px rgba(29,78,216,.6)}
+.stab.aa{background:var(--naranja);border-color:var(--nar-l);color:#fff;box-shadow:0 0 14px rgba(249,115,22,.5)}
+
+/* ══════════════════════════════════
+   BARRA MODOS
+══════════════════════════════════ */
+.modes{background:var(--negro2);border-bottom:1px solid var(--borde)}
+.modes-in{max-width:960px;margin:0 auto;display:flex;gap:.5rem;padding:.55rem 1.25rem}
+.mbtn{
+  flex:1;max-width:200px;
+  display:flex;align-items:center;justify-content:center;gap:.35rem;
+  padding:.45rem .5rem;border-radius:var(--r);
+  border:1.5px solid var(--borde);background:transparent;
+  color:var(--apagado);font-size:.75rem;font-weight:600;cursor:pointer;transition:all .2s;
+}
+.mbtn .mi{font-size:1rem}
+.mbtn.av{background:rgba(29,78,216,.18);border-color:var(--azul-l);color:var(--azul-l)}
+.mbtn.aa{background:rgba(249,115,22,.15);border-color:var(--nar-l);color:var(--nar-l)}
+
+/* ══════════════════════════════════
+   BÚSQUEDA + FILTROS
+══════════════════════════════════ */
+.tbar{background:var(--negro2);border-bottom:1px solid var(--borde);padding:.55rem 1.25rem}
+.tbar-in{max-width:960px;margin:0 auto}
+.srch{
+  width:100%;padding:.48rem .9rem;
+  background:var(--negro3);border:1.5px solid var(--borde);
+  border-radius:var(--r);color:var(--texto);font-size:.85rem;outline:none;transition:border-color .2s;
+}
+.srch.sv:focus{border-color:var(--azul)}
+.srch.sa:focus{border-color:var(--naranja)}
+
+.pills-wrap{background:var(--negro2);border-bottom:1px solid var(--borde)}
+.pills{
+  max-width:960px;margin:0 auto;
+  display:flex;gap:.4rem;padding:.45rem 1.25rem;
+  overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;
+}
+.pills::-webkit-scrollbar{display:none}
+.pill{
+  display:flex;align-items:center;gap:.3rem;
+  padding:.22rem .65rem;border-radius:10px;
+  border:1px solid var(--borde);background:transparent;
+  color:var(--apagado);font-size:.7rem;cursor:pointer;white-space:nowrap;transition:all .15s;
+}
+.pi{font-size:.85rem}
+.pill.ov{background:rgba(29,78,216,.2);color:var(--azul-l);border-color:var(--azul)}
+.pill.oa{background:rgba(249,115,22,.18);color:var(--nar-l);border-color:var(--naranja)}
+
+.sbar{background:var(--negro2);border-bottom:1px solid var(--borde)}
+.sbar-in{max-width:960px;margin:0 auto;display:flex;gap:1rem;padding:.3rem 1.25rem;font-size:.72rem;color:var(--apagado)}
+.sbar-in b{color:var(--naranja)}
+
+/* ══════════════════════════════════
+   GRILLA ESTUDIO
+══════════════════════════════════ */
+.content{padding:.75rem 1.25rem 5rem}
+.grid{display:grid;grid-template-columns:1fr;gap:.65rem;max-width:960px;margin:0 auto}
+@media(min-width:600px){.grid{grid-template-columns:repeat(2,1fr)}}
+
+.vcard{
+  background:var(--negro2);border:1px solid var(--borde);
+  border-radius:var(--r);padding:.9rem;
+  animation:fu .2s ease both;position:relative;overflow:hidden;
+}
+.vcard::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;border-radius:3px 0 0 3px}
+.vcard.tv::before{background:var(--azul)}
+.vcard.ta::before{background:var(--naranja)}
+@keyframes fu{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.vcard:nth-child(2){animation-delay:.04s}
+.vcard:nth-child(3){animation-delay:.08s}
+.vcard:nth-child(n+4){animation-delay:.12s}
+
+.cat-badge{
+  display:inline-flex;align-items:center;gap:.3rem;
+  font-size:.7rem;font-weight:600;padding:.22rem .65rem;
+  border-radius:8px;margin-bottom:.45rem;white-space:nowrap;
+}
+.cat-badge .bi{font-size:.9rem}
+.cbv{background:rgba(29,78,216,.2);color:var(--azul-l);border:1px solid rgba(29,78,216,.4)}
+.cba{background:rgba(249,115,22,.18);color:var(--nar-l);border:1px solid rgba(249,115,22,.35)}
+
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:.5rem}
+.cword{font-family:Georgia,serif;font-size:1.15rem;font-weight:700}
+.cword.tv{color:var(--azul-l)}
+.cword.ta{color:var(--nar-l)}
+.ctrans{font-size:.75rem;color:var(--dim);font-style:italic;margin-top:.1rem}
+.ctag{font-size:.62rem;padding:.13rem .45rem;border-radius:8px;font-weight:700;margin-left:.4rem}
+.ctag.tv{background:rgba(29,78,216,.2);color:var(--azul-l)}
+.ctag.ta{background:rgba(249,115,22,.18);color:var(--nar-l)}
+
+.forms3{display:grid;grid-template-columns:repeat(3,1fr);gap:.35rem;margin:.45rem 0}
+.forms2{display:grid;grid-template-columns:repeat(2,1fr);gap:.35rem;margin:.45rem 0}
+.fbox{background:var(--negro3);border-radius:7px;padding:.3rem .4rem;text-align:center}
+.flbl{display:block;font-size:.58rem;color:var(--apagado);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.12rem}
+.fval{font-size:.83rem;font-weight:700;font-family:Georgia,serif}
+.fval.fv{color:var(--azul-l)}.fval.fa{color:var(--nar-l)}.fval.fg{color:var(--naranja)}
+
+.cex{font-size:.74rem;color:var(--apagado);border-left:2px solid var(--borde);padding-left:.55rem;font-style:italic;line-height:1.45;margin-top:.05rem}
+
+/* ══════════════════════════════════
+   FLASHCARDS
+══════════════════════════════════ */
+.fc-page{padding:.75rem 1.25rem 3rem}
+.fc-wrap{max-width:480px;margin:0 auto;display:flex;flex-direction:column;align-items:center}
+.fc-prog{font-size:.75rem;color:var(--apagado);margin-bottom:.7rem;display:flex;align-items:center;gap:.5rem}
+.fc-prog b{color:var(--naranja)}
+
+.fc-scene{width:100%;height:230px;perspective:1000px;cursor:pointer;margin-bottom:1.2rem;user-select:none}
+.fc-inner{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .45s cubic-bezier(.4,0,.2,1)}
+.fc-inner.flip{transform:rotateY(180deg)}
+.fc-face{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.25rem;text-align:center}
+.fc-front{background:linear-gradient(135deg,var(--negro2) 0%,var(--negro3) 100%)}
+.fc-front.sv{border:2px solid var(--azul)}
+.fc-front.sa{border:2px solid var(--naranja)}
+.fc-back{background:linear-gradient(135deg,#07091e 0%,#0c1530 100%);transform:rotateY(180deg)}
+.fc-back.sv{border:2px solid var(--nar-l)}
+.fc-back.sa{border:2px solid var(--azul-l)}
+
+.fc-hint{font-size:.62rem;color:var(--apagado);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.55rem}
+.fc-word{font-family:Georgia,serif;font-size:2.1rem;font-weight:700;margin-bottom:.2rem}
+.fc-word.sv{color:var(--azul-l)}.fc-word.sa{color:var(--nar-l)}
+.fc-sub{font-size:.82rem;color:var(--dim);font-style:italic}
+.fc-tap{font-size:.62rem;color:var(--apagado);margin-top:.5rem;opacity:.6}
+.fc-rows{width:100%;margin:.55rem 0 .4rem}
+.fc-row{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;padding:.22rem 0;border-bottom:1px solid rgba(30,58,110,.5)}
+.fc-row:last-child{border:none}
+.fc-rlbl{color:var(--apagado);font-size:.68rem}
+.fc-rval{color:var(--naranja);font-weight:700;font-family:Georgia,serif}
+.fc-ex{font-size:.7rem;color:var(--apagado);font-style:italic;margin-top:.4rem;line-height:1.4}
+
+.fc-nav{display:flex;gap:.75rem;align-items:center}
+.nav-btn{width:46px;height:46px;border-radius:50%;border:2px solid var(--borde);background:var(--negro2);color:var(--texto);font-size:1.1rem;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center}
+.nav-btn.nv:hover{border-color:var(--azul-l);color:var(--azul-l)}
+.nav-btn.na:hover{border-color:var(--nar-l);color:var(--nar-l)}
+.fc-cnt{font-size:.8rem;color:var(--apagado);min-width:52px;text-align:center}
+.shuf{padding:.4rem 1rem;border-radius:20px;border:1.5px solid var(--apagado);background:transparent;color:var(--apagado);font-size:.72rem;cursor:pointer;margin-top:.8rem;transition:all .2s}
+.shuf:hover{border-color:var(--naranja);color:var(--naranja)}
+
+/* ══════════════════════════════════
+   QUIZ
+══════════════════════════════════ */
+.q-page{padding:.75rem 1.25rem 4rem}
+.q-in{max-width:520px;margin:0 auto}
+.q-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:.65rem;font-size:.75rem;color:var(--apagado)}
+.q-sc{font-weight:700}
+.q-sc.sv{color:var(--azul-l)}.q-sc.sa{color:var(--nar-l)}
+.q-pb{height:4px;background:var(--negro3);border-radius:2px;margin-bottom:.9rem;overflow:hidden}
+.q-pbf{height:100%;border-radius:2px;transition:width .3s}
+.q-pbf.sv{background:linear-gradient(90deg,var(--azul),var(--naranja))}
+.q-pbf.sa{background:linear-gradient(90deg,var(--naranja),var(--azul-l))}
+
+.q-tsel{display:flex;gap:.4rem;margin-bottom:.8rem}
+.qtb{flex:1;padding:.38rem;border-radius:8px;border:1.5px solid var(--borde);background:transparent;color:var(--apagado);font-size:.72rem;cursor:pointer;text-align:center;transition:all .15s}
+.qtb.av{border-color:var(--azul-l);color:var(--azul-l);background:rgba(29,78,216,.14)}
+.qtb.aa{border-color:var(--nar-l);color:var(--nar-l);background:rgba(249,115,22,.14)}
+
+.q-card{background:var(--negro2);border:2px solid var(--borde);border-radius:14px;padding:1.3rem;text-align:center;margin-bottom:.8rem;animation:fu .25s ease}
+.q-card.sv{border-color:var(--azul)}.q-card.sa{border-color:var(--naranja)}
+.q-qlbl{font-size:.62rem;text-transform:uppercase;letter-spacing:.1em;color:var(--apagado);margin-bottom:.35rem}
+.q-qw{font-family:Georgia,serif;font-size:2rem;font-weight:700;margin-bottom:.2rem}
+.q-qw.sv{color:var(--azul-l)}.q-qw.sa{color:var(--nar-l)}
+.q-qh{font-size:.78rem;color:var(--dim);font-style:italic}
+
+.q-opts{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:.7rem}
+.qopt{padding:.7rem .5rem;border-radius:10px;border:2px solid var(--borde);background:var(--negro3);color:var(--texto);font-size:.88rem;font-weight:700;cursor:pointer;transition:all .18s;text-align:center;font-family:Georgia,serif}
+.qopt.sv:hover:not(:disabled){border-color:var(--azul-l);color:var(--azul-l)}
+.qopt.sa:hover:not(:disabled){border-color:var(--nar-l);color:var(--nar-l)}
+.qopt.correct{background:rgba(34,197,94,.15);border-color:var(--ok);color:var(--ok)}
+.qopt.wrong{background:rgba(239,68,68,.12);border-color:var(--error);color:var(--error)}
+.qopt:disabled{cursor:default}
+
+.q-fb{text-align:center;padding:.6rem .8rem;border-radius:10px;font-size:.8rem;min-height:40px;margin-bottom:.7rem}
+.fb-ok{background:rgba(34,197,94,.1);border:1px solid var(--ok);color:var(--ok)}
+.fb-er{background:rgba(239,68,68,.1);border:1px solid var(--error);color:var(--error)}
+.qnext{width:100%;padding:.72rem;border-radius:10px;border:none;font-size:.88rem;font-weight:700;cursor:pointer;transition:opacity .2s;color:#fff}
+.qnext.sv{background:var(--azul)}.qnext.sa{background:var(--naranja)}
+.qnext:hover{opacity:.88}
+
+.res{text-align:center;padding:1.5rem 1rem}
+.res-c{width:120px;height:120px;border-radius:50%;margin:0 auto 1rem;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--negro2);position:relative}
+.res-c::before{content:'';position:absolute;inset:-3px;border-radius:50%;z-index:-1;background:conic-gradient(var(--naranja),var(--azul),var(--naranja))}
+.res-n{font-size:2.2rem;font-weight:700;color:var(--naranja)}
+.res-d{font-size:.7rem;color:var(--apagado)}
+.res-msg{font-size:1.1rem;margin-bottom:.3rem}
+.res-sub{font-size:.78rem;color:var(--apagado);margin-bottom:1.2rem}
+.res-btn{padding:.6rem 1.6rem;border-radius:20px;border:2px solid var(--naranja);background:transparent;color:var(--naranja);font-size:.88rem;cursor:pointer;font-weight:700;transition:all .2s}
+.res-btn:hover{background:var(--naranja);color:#fff}
+
+.empty{text-align:center;padding:3rem 1rem;color:var(--apagado);font-size:.9rem}
+
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--borde);border-radius:2px}
+
+.footer{position:fixed;bottom:0;left:0;right:0;padding:.4rem 1rem;background:rgba(6,9,18,.94);backdrop-filter:blur(8px);border-top:1px solid var(--borde);font-size:.6rem;color:var(--apagado);text-align:center;z-index:40}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ══ HEADER ═══════════════════════════════ -->
+<div class="hdr">
+  <div class="hdr-inner">
+    <div class="logo-row">
+      <div class="logo-icon">📖</div>
+      <div>
+        <div class="logo-main">ENGLISH <em>VOCAB</em> MASTER</div>
+        <div class="logo-sub">Grado 11° · Preparación ICFES · I.E. José María Herrán · Sede Paulina Puerta</div>
+      </div>
+      <div class="logo-badge">🎯 ICFES</div>
+    </div>
+    <div class="sec-tabs">
+      <button class="stab" id="tab-v" onclick="setSec('v')"><span class="ti">⚡</span>Verbos Irregulares</button>
+      <button class="stab" id="tab-a" onclick="setSec('a')"><span class="ti">✦</span>Comparativos &amp; Superlativos</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODOS ═════════════════════════════════ -->
+<div class="modes">
+  <div class="modes-in">
+    <button class="mbtn" id="mb-study" onclick="setMode('study')"><span class="mi">📚</span>Estudiar</button>
+    <button class="mbtn" id="mb-flash" onclick="setMode('flash')"><span class="mi">🃏</span>Flashcards</button>
+    <button class="mbtn" id="mb-quiz"  onclick="setMode('quiz')"><span class="mi">🎯</span>Quiz ICFES</button>
+  </div>
+</div>
+
+<div id="mc"></div>
+
+</div>
+<div class="footer">Hecho con ♥️ por Jorge MORENO · Microcentro Forjadores de Sueños · Ciudad Bolívar, Antioquia</div>
+
+<script>
+/* ── DATOS: VERBOS IRREGULARES ─────────────────────────
+   Fuente: Cambridge Grammar & Vocabulary for First
+────────────────────────────────────────────────────── */
+const VERBS=[
+  {b:'broadcast',ps:'broadcast',pp:'broadcast',es:'transmitir',cat:'com',ex:'The reporter broadcast the news live.'},
+  {b:'build',ps:'built',pp:'built',es:'construir',cat:'fis',ex:'They built a new school last year.'},
+  {b:'burn',ps:'burnt',pp:'burnt',es:'quemar',cat:'fis',ex:'The forest burnt for three days.'},
+  {b:'burst',ps:'burst',pp:'burst',es:'reventar',cat:'fis',ex:'The water pipe burst in winter.'},
+  {b:'buy',ps:'bought',pp:'bought',es:'comprar',cat:'cot',ex:'She bought a new textbook yesterday.'},
+  {b:'catch',ps:'caught',pp:'caught',es:'atrapar / tomar',cat:'fis',ex:'The police caught the thief quickly.'},
+  {b:'choose',ps:'chose',pp:'chosen',es:'elegir',cat:'men',ex:'They chose English as their main subject.'},
+  {b:'come',ps:'came',pp:'come',es:'venir',cat:'mov',ex:'She came to school early this morning.'},
+  {b:'cost',ps:'cost',pp:'cost',es:'costar',cat:'cot',ex:'The trip cost more than expected.'},
+  {b:'creep',ps:'crept',pp:'crept',es:'arrastrarse',cat:'mov',ex:'The cat crept silently through the room.'},
+  {b:'cut',ps:'cut',pp:'cut',es:'cortar',cat:'fis',ex:'He cut the paper into small pieces.'},
+  {b:'deal',ps:'dealt',pp:'dealt',es:'tratar / repartir',cat:'men',ex:'The team dealt with the problem quickly.'},
+  {b:'dig',ps:'dug',pp:'dug',es:'cavar',cat:'fis',ex:'Workers dug a deep hole in the ground.'},
+  {b:'do',ps:'did',pp:'done',es:'hacer',cat:'cot',ex:'She did her homework before dinner.'},
+  {b:'draw',ps:'drew',pp:'drawn',es:'dibujar / empatar',cat:'fis',ex:'The artist drew a beautiful landscape.'},
+  {b:'dream',ps:'dreamt',pp:'dreamt',es:'soñar',cat:'men',ex:'She dreamt about traveling to England.'},
+  {b:'drink',ps:'drank',pp:'drunk',es:'beber',cat:'cot',ex:'He drank water after the long race.'},
+  {b:'drive',ps:'drove',pp:'driven',es:'conducir / manejar',cat:'mov',ex:'They drove to the city last weekend.'},
+  {b:'eat',ps:'ate',pp:'eaten',es:'comer',cat:'cot',ex:'We ate lunch at noon yesterday.'},
+  {b:'fall',ps:'fell',pp:'fallen',es:'caer',cat:'mov',ex:'Leaves fell from the trees in autumn.'},
+  {b:'feed',ps:'fed',pp:'fed',es:'alimentar',cat:'cot',ex:'The farmer fed the animals every morning.'},
+  {b:'feel',ps:'felt',pp:'felt',es:'sentir / sentirse',cat:'men',ex:'She felt tired after the long exam.'},
+  {b:'fight',ps:'fought',pp:'fought',es:'pelear / luchar',cat:'fis',ex:'The teams fought for the championship title.'},
+  {b:'find',ps:'found',pp:'found',es:'encontrar',cat:'men',ex:'He found the answer in the last paragraph.'},
+  {b:'fly',ps:'flew',pp:'flown',es:'volar',cat:'mov',ex:'The plane flew over the Andes mountains.'},
+  {b:'forbid',ps:'forbade',pp:'forbidden',es:'prohibir',cat:'com',ex:'The school forbade the use of phones.'},
+  {b:'forget',ps:'forgot',pp:'forgotten',es:'olvidar',cat:'men',ex:'She forgot to bring her notebook today.'},
+  {b:'hold',ps:'held',pp:'held',es:'sostener / tener',cat:'fis',ex:'He held the door open for everyone.'},
+  {b:'hurt',ps:'hurt',pp:'hurt',es:'herir / doler',cat:'fis',ex:'She hurt her leg during the race.'},
+  {b:'keep',ps:'kept',pp:'kept',es:'guardar / mantener',cat:'men',ex:'They kept all the old exam documents.'},
+  {b:'kneel',ps:'knelt',pp:'knelt',es:'arrodillarse',cat:'mov',ex:'He knelt down to help the child.'},
+  {b:'know',ps:'knew',pp:'known',es:'saber / conocer',cat:'men',ex:'She knew the correct answer immediately.'},
+  {b:'lay',ps:'laid',pp:'laid',es:'poner / colocar',cat:'fis',ex:'The workers laid new pipes last month.'},
+  {b:'lead',ps:'led',pp:'led',es:'liderar / guiar',cat:'com',ex:'She led her team to first place.'},
+  {b:'lean',ps:'leant',pp:'leant',es:'inclinarse / apoyarse',cat:'mov',ex:'He leant against the wall and waited.'},
+  {b:'learn',ps:'learnt',pp:'learnt',es:'aprender',cat:'men',ex:'They learnt fifty new words every week.'},
+  {b:'leave',ps:'left',pp:'left',es:'salir / dejar',cat:'mov',ex:'The bus left the station at eight.'},
+  {b:'lend',ps:'lent',pp:'lent',es:'prestar',cat:'cot',ex:'She lent her dictionary to a classmate.'},
+  {b:'let',ps:'let',pp:'let',es:'dejar / permitir',cat:'men',ex:'The teacher let students choose their topics.'},
+  {b:'lie',ps:'lay',pp:'lain',es:'acostarse / mentir',cat:'mov',ex:'The cat lay on the warm floor.'},
+  {b:'light',ps:'lit',pp:'lit',es:'encender / iluminar',cat:'fis',ex:'She lit a candle for the ceremony.'},
+  {b:'lose',ps:'lost',pp:'lost',es:'perder',cat:'men',ex:'Our team lost the final game.'},
+  {b:'make',ps:'made',pp:'made',es:'hacer / fabricar',cat:'fis',ex:'She made a great presentation yesterday.'},
+  {b:'mean',ps:'meant',pp:'meant',es:'significar',cat:'com',ex:'The word meant something different in context.'},
+  {b:'meet',ps:'met',pp:'met',es:'conocer / reunirse',cat:'cot',ex:'They met for the first time in 2020.'},
+  {b:'pay',ps:'paid',pp:'paid',es:'pagar',cat:'cot',ex:'He paid for the books in advance.'},
+  {b:'put',ps:'put',pp:'put',es:'poner / colocar',cat:'fis',ex:'She put her phone on the desk.'},
+  {b:'read',ps:'read',pp:'read',es:'leer',cat:'men',ex:'He read the entire novel in two days.'},
+  {b:'ride',ps:'rode',pp:'ridden',es:'montar / conducir',cat:'mov',ex:'She rode her bicycle to school daily.'},
+  {b:'ring',ps:'rang',pp:'rung',es:'llamar / sonar',cat:'com',ex:'The phone rang three times at midnight.'},
+  {b:'rise',ps:'rose',pp:'risen',es:'levantarse / subir',cat:'mov',ex:'The sun rose at six this morning.'},
+  {b:'run',ps:'ran',pp:'run',es:'correr / funcionar',cat:'mov',ex:'She ran five kilometers before breakfast.'},
+  {b:'say',ps:'said',pp:'said',es:'decir',cat:'com',ex:'The teacher said the exam was on Friday.'},
+  {b:'see',ps:'saw',pp:'seen',es:'ver',cat:'men',ex:'I saw a great documentary last night.'},
+  {b:'sit',ps:'sat',pp:'sat',es:'sentarse',cat:'mov',ex:'They sat in the front row of the class.'},
+  {b:'sleep',ps:'slept',pp:'slept',es:'dormir',cat:'cot',ex:'She slept for ten hours after the trip.'},
+  {b:'slide',ps:'slid',pp:'slid',es:'deslizarse',cat:'mov',ex:'The children slid down the hill in snow.'},
+  {b:'smell',ps:'smelt',pp:'smelt',es:'oler',cat:'men',ex:'The flowers smelt wonderful in the garden.'},
+  {b:'sow',ps:'sowed',pp:'sown',es:'sembrar',cat:'fis',ex:'The farmer sowed seeds in early spring.'},
+  {b:'speak',ps:'spoke',pp:'spoken',es:'hablar',cat:'com',ex:'She spoke three languages fluently.'},
+  {b:'spell',ps:'spelt',pp:'spelt',es:'deletrear / escribir',cat:'com',ex:'He spelt every word in the test correctly.'},
+  {b:'spend',ps:'spent',pp:'spent',es:'gastar / pasar tiempo',cat:'cot',ex:'They spent two weeks studying for ICFES.'},
+  {b:'spill',ps:'spilt',pp:'spilt',es:'derramar',cat:'fis',ex:'She spilt coffee on her open notebook.'},
+  {b:'spit',ps:'spat',pp:'spat',es:'escupir',cat:'fis',ex:'The volcano spat ash for several days.'},
+  {b:'split',ps:'split',pp:'split',es:'dividir / separar',cat:'fis',ex:'The teacher split the class into groups.'},
+  {b:'spoil',ps:'spoilt',pp:'spoilt',es:'arruinar',cat:'men',ex:'The rain spoilt their outdoor plans.'},
+  {b:'spread',ps:'spread',pp:'spread',es:'esparcir / difundir',cat:'fis',ex:'The news spread quickly on social media.'},
+  {b:'spring',ps:'sprang',pp:'sprung',es:'saltar / brotar',cat:'mov',ex:'The cat sprang onto the high shelf.'},
+  {b:'stand',ps:'stood',pp:'stood',es:'pararse / ponerse de pie',cat:'mov',ex:'She stood at the front of the class.'},
+  {b:'steal',ps:'stole',pp:'stolen',es:'robar',cat:'fis',ex:'Someone stole his bicycle from the school.'},
+  {b:'stick',ps:'stuck',pp:'stuck',es:'pegar / atascarse',cat:'fis',ex:'She stuck the poster on the classroom wall.'},
+  {b:'sting',ps:'stung',pp:'stung',es:'picar',cat:'fis',ex:'A bee stung him while he worked outside.'},
+  {b:'strike',ps:'struck',pp:'struck',es:'golpear / atacar',cat:'fis',ex:'Lightning struck the old tree twice.'},
+  {b:'swear',ps:'swore',pp:'sworn',es:'jurar / prometer',cat:'com',ex:'He swore to tell only the truth.'},
+  {b:'sweep',ps:'swept',pp:'swept',es:'barrer',cat:'cot',ex:'She swept the classroom floor every morning.'},
+  {b:'swell',ps:'swelled',pp:'swollen',es:'hincharse',cat:'fis',ex:'His ankle swelled badly after the fall.'},
+  {b:'swim',ps:'swam',pp:'swum',es:'nadar',cat:'mov',ex:'She swam across the river with ease.'},
+  {b:'swing',ps:'swung',pp:'swung',es:'balancear / columpiarse',cat:'mov',ex:'The children swung happily on the playground.'},
+  {b:'take',ps:'took',pp:'taken',es:'tomar / llevar',cat:'cot',ex:'He took the ICFES exam last November.'},
+  {b:'teach',ps:'taught',pp:'taught',es:'enseñar',cat:'com',ex:'She taught English in rural schools for years.'},
+];
+
+/* ── DATOS: COMPARATIVOS Y SUPERLATIVOS ────────────────
+   Fuente: Englishentry — List of Comparative & Superlative Adjectives
+────────────────────────────────────────────────────── */
+const ADJS=[
+  {w:'angry',es:'enojado/a',c:'angrier',s:'angriest',cat:'emo',ex:'She is angrier today than yesterday.'},
+  {w:'bad',es:'malo/a',c:'worse',s:'worst',cat:'cal',ex:'This year\'s results were worse than last year\'s.'},
+  {w:'beautiful',es:'hermoso/a',c:'more beautiful',s:'most beautiful',cat:'fis',ex:'The Andes are the most beautiful mountains.'},
+  {w:'big',es:'grande',c:'bigger',s:'biggest',cat:'fis',ex:'The new library is bigger than the old one.'},
+  {w:'bitter',es:'amargo/a',c:'more bitter',s:'most bitter',cat:'des',ex:'This coffee is more bitter than the other one.'},
+  {w:'bold',es:'audaz',c:'bolder',s:'boldest',cat:'car',ex:'She made the boldest decision of her career.'},
+  {w:'brave',es:'valiente',c:'braver',s:'bravest',cat:'car',ex:'He was braver than any other soldier.'},
+  {w:'bright',es:'brillante',c:'brighter',s:'brightest',cat:'des',ex:'She is the brightest student in the class.'},
+  {w:'broad',es:'ancho/a, amplio/a',c:'broader',s:'broadest',cat:'fis',ex:'The Amazon is broader than most rivers.'},
+  {w:'busy',es:'ocupado/a',c:'busier',s:'busiest',cat:'des',ex:'Monday is the busiest day at the clinic.'},
+  {w:'calm',es:'tranquilo/a',c:'calmer',s:'calmest',cat:'emo',ex:'She became calmer after reading the results.'},
+  {w:'cheap',es:'barato/a',c:'cheaper',s:'cheapest',cat:'cal',ex:'This book is cheaper at the school store.'},
+  {w:'classy',es:'elegante',c:'classier',s:'classiest',cat:'cal',ex:'That restaurant is classier than this one.'},
+  {w:'clean',es:'limpio/a',c:'cleaner',s:'cleanest',cat:'des',ex:'The classroom was cleaner after students swept.'},
+  {w:'clear',es:'claro/a',c:'clearer',s:'clearest',cat:'des',ex:'Her explanation was clearer the second time.'},
+  {w:'clever',es:'listo/a, inteligente',c:'more clever',s:'most clever',cat:'car',ex:'She was the most clever student in the exam.'},
+  {w:'close',es:'cercano/a',c:'closer',s:'closest',cat:'des',ex:'The school is closer to my home than the park.'},
+  {w:'cloudy',es:'nublado/a',c:'cloudier',s:'cloudiest',cat:'cli',ex:'Tuesday was cloudier than Monday.'},
+  {w:'clumsy',es:'torpe',c:'clumsier',s:'clumsiest',cat:'car',ex:'He was the clumsiest player on the team.'},
+  {w:'cold',es:'frío/a',c:'colder',s:'coldest',cat:'cli',ex:'January is colder than October in the mountains.'},
+  {w:'cool',es:'fresco/a',c:'cooler',s:'coolest',cat:'cli',ex:'The morning air was cooler than the afternoon.'},
+  {w:'crazy',es:'loco/a',c:'crazier',s:'craziest',cat:'emo',ex:'It was the craziest idea anyone had heard.'},
+  {w:'cruel',es:'cruel',c:'crueler',s:'cruelest',cat:'car',ex:'That was the cruelest treatment the animal received.'},
+  {w:'cute',es:'lindo/a, mono/a',c:'cuter',s:'cutest',cat:'fis',ex:'The puppy was the cutest one in the shelter.'},
+  {w:'damp',es:'húmedo/a',c:'damper',s:'dampest',cat:'cli',ex:'The walls felt damper in the rainy season.'},
+  {w:'dark',es:'oscuro/a',c:'darker',s:'darkest',cat:'des',ex:'The forest was darker at night than during the day.'},
+  {w:'deadly',es:'mortal',c:'deadlier',s:'deadliest',cat:'des',ex:'Some diseases are deadlier than others.'},
+  {w:'deep',es:'profundo/a',c:'deeper',s:'deepest',cat:'fis',ex:'The Pacific is deeper than the Atlantic Ocean.'},
+  {w:'dense',es:'denso/a',c:'denser',s:'densest',cat:'des',ex:'The jungle grew denser near the river.'},
+  {w:'difficult',es:'difícil',c:'more difficult',s:'most difficult',cat:'cal',ex:'The ICFES is more difficult than regular exams.'},
+  {w:'dirty',es:'sucio/a',c:'dirtier',s:'dirtiest',cat:'des',ex:'The streets were dirtier after the festival.'},
+  {w:'dry',es:'seco/a',c:'drier',s:'driest',cat:'cli',ex:'La Guajira desert is drier than the Amazon.'},
+  {w:'dull',es:'aburrido/a, opaco/a',c:'duller',s:'dullest',cat:'cal',ex:'That was the dullest lecture of the semester.'},
+  {w:'dusty',es:'polvoriento/a',c:'dustier',s:'dustiest',cat:'des',ex:'The library shelves were dustier than expected.'},
+  {w:'early',es:'temprano/a',c:'earlier',s:'earliest',cat:'des',ex:'She arrived earlier than any other student.'},
+  {w:'easy',es:'fácil',c:'easier',s:'easiest',cat:'cal',ex:'The reading section is easier than writing.'},
+  {w:'expensive',es:'caro/a',c:'more expensive',s:'most expensive',cat:'cal',ex:'Private schools are more expensive than public ones.'},
+  {w:'fair',es:'justo/a, claro/a',c:'fairer',s:'fairest',cat:'car',ex:'She was the fairest judge in the competition.'},
+  {w:'fancy',es:'lujoso/a',c:'fancier',s:'fanciest',cat:'cal',ex:'The new hotel is fancier than the old one.'},
+  {w:'far',es:'lejos, distante',c:'farther',s:'farthest',cat:'des',ex:'Her school is farther from the city than mine.'},
+  {w:'fast',es:'rápido/a',c:'faster',s:'fastest',cat:'des',ex:'She reads faster than any student in the class.'},
+  {w:'fat',es:'gordo/a',c:'fatter',s:'fattest',cat:'fis',ex:'The cat got fatter after a month of rest.'},
+  {w:'fierce',es:'feroz',c:'fiercer',s:'fiercest',cat:'car',ex:'The competition grew fiercer in the final round.'},
+  {w:'fine',es:'fino/a, bueno/a',c:'finer',s:'finest',cat:'cal',ex:'This is the finest coffee produced in Colombia.'},
+  {w:'fit',es:'apto/a, en forma',c:'fitter',s:'fittest',cat:'fis',ex:'Athletes are fitter than sedentary people.'},
+  {w:'flat',es:'plano/a',c:'flatter',s:'flattest',cat:'des',ex:'The coast is flatter than the Andean region.'},
+  {w:'fresh',es:'fresco/a, nuevo/a',c:'fresher',s:'freshest',cat:'des',ex:'Morning produce is fresher than afternoon stock.'},
+  {w:'friendly',es:'amable, amistoso/a',c:'friendlier',s:'friendliest',cat:'car',ex:'The new teacher is friendlier than the previous one.'},
+  {w:'funny',es:'gracioso/a',c:'funnier',s:'funniest',cat:'car',ex:'That was the funniest story I have ever heard.'},
+  {w:'gentle',es:'tierno/a, amable',c:'gentler',s:'gentlest',cat:'car',ex:'She was gentler with the younger students.'},
+  {w:'gloomy',es:'oscuro/a, triste',c:'gloomier',s:'gloomiest',cat:'emo',ex:'The weather was gloomier than the week before.'},
+  {w:'good',es:'bueno/a',c:'better',s:'best',cat:'cal',ex:'Her second essay was better than the first.'},
+  {w:'great',es:'grande, genial',c:'greater',s:'greatest',cat:'cal',ex:'Bolívar is considered the greatest hero in América.'},
+  {w:'greedy',es:'codicioso/a, ávido/a',c:'greedier',s:'greediest',cat:'car',ex:'The greediest companies exploited the most resources.'},
+  {w:'guilty',es:'culpable',c:'guiltier',s:'guiltiest',cat:'emo',ex:'He felt guiltier after hearing the full story.'},
+  {w:'happy',es:'feliz, contento/a',c:'happier',s:'happiest',cat:'emo',ex:'She was happier after receiving her results.'},
+  {w:'hard',es:'duro/a, difícil',c:'harder',s:'hardest',cat:'des',ex:'The final exam was harder than the midterm.'},
+  {w:'harsh',es:'áspero/a, severo/a',c:'harsher',s:'harshest',cat:'car',ex:'Winter conditions are harsher in the mountains.'},
+  {w:'healthy',es:'sano/a, saludable',c:'healthier',s:'healthiest',cat:'fis',ex:'Rural communities often eat healthier food.'},
+  {w:'heavy',es:'pesado/a',c:'heavier',s:'heaviest',cat:'fis',ex:'This backpack is heavier than last year\'s one.'},
+  {w:'high',es:'alto/a, elevado/a',c:'higher',s:'highest',cat:'fis',ex:'El Nevado del Ruiz is higher than any peak in Europe.'},
+  {w:'hot',es:'caliente',c:'hotter',s:'hottest',cat:'cli',ex:'July is hotter than March in the valley.'},
+  {w:'humble',es:'humilde',c:'humbler',s:'humblest',cat:'car',ex:'She was the humblest winner at the ceremony.'},
+  {w:'hungry',es:'hambriento/a',c:'hungrier',s:'hungriest',cat:'emo',ex:'He was hungrier after the morning exercise.'},
+  {w:'icy',es:'helado/a',c:'icier',s:'iciest',cat:'cli',ex:'The mountain roads were icier than forecast.'},
+  {w:'interesting',es:'interesante',c:'more interesting',s:'most interesting',cat:'cal',ex:'This novel is more interesting than the last one.'},
+  {w:'juicy',es:'jugoso/a',c:'juicier',s:'juiciest',cat:'des',ex:'Tropical fruits are juicier than temperate ones.'},
+  {w:'kind',es:'amable, cariñoso/a',c:'kinder',s:'kindest',cat:'car',ex:'She was the kindest person in the neighborhood.'},
+  {w:'large',es:'grande, amplio/a',c:'larger',s:'largest',cat:'fis',ex:'Brazil is larger than any other country in América.'},
+  {w:'late',es:'tarde, reciente',c:'later',s:'latest',cat:'des',ex:'The latest edition has more exercises for ICFES.'},
+  {w:'lazy',es:'perezoso/a',c:'lazier',s:'laziest',cat:'car',ex:'He was lazier than his classmates during the week.'},
+  {w:'light',es:'ligero/a, claro/a',c:'lighter',s:'lightest',cat:'des',ex:'The new bags are lighter than the old models.'},
+  {w:'little',es:'pequeño/a, poco',c:'littler',s:'littlest',cat:'fis',ex:'The littlest students sat in the front row.'},
+  {w:'lively',es:'animado/a, vivo/a',c:'livelier',s:'liveliest',cat:'emo',ex:'The class became livelier after the video.'},
+  {w:'lonely',es:'solitario/a',c:'lonelier',s:'loneliest',cat:'emo',ex:'Rural students often feel lonelier than city students.'},
+  {w:'long',es:'largo/a',c:'longer',s:'longest',cat:'fis',ex:'The Amazon is the longest river in the world.'},
+  {w:'loud',es:'fuerte, alto (sonido)',c:'louder',s:'loudest',cat:'des',ex:'The music became louder as the festival began.'},
+  {w:'lovely',es:'precioso/a, bello/a',c:'lovelier',s:'loveliest',cat:'fis',ex:'The garden looked lovelier after the rain.'},
+  {w:'low',es:'bajo/a',c:'lower',s:'lowest',cat:'fis',ex:'Temperatures are lower in the highlands.'},
+  {w:'mad',es:'enfadado/a, loco/a',c:'madder',s:'maddest',cat:'emo',ex:'She got madder when she heard the excuse.'},
+  {w:'mean',es:'malo/a, mezquino/a',c:'meaner',s:'meanest',cat:'car',ex:'That character was meaner than the villain before.'},
+  {w:'messy',es:'desordenado/a',c:'messier',s:'messiest',cat:'des',ex:'His desk was messier than anyone else\'s.'},
+  {w:'mild',es:'suave, leve',c:'milder',s:'mildest',cat:'des',ex:'Spring weather is milder than winter weather.'},
+  {w:'modern',es:'moderno/a',c:'more modern',s:'most modern',cat:'des',ex:'The new campus is more modern than the old one.'},
+  {w:'narrow',es:'estrecho/a',c:'narrower',s:'narrowest',cat:'fis',ex:'That street is narrower than the main avenue.'},
+  {w:'nasty',es:'desagradable',c:'nastier',s:'nastiest',cat:'car',ex:'That was the nastiest comment of the debate.'},
+  {w:'naughty',es:'travieso/a, malo/a',c:'naughtier',s:'naughtiest',cat:'car',ex:'He was naughtier than his little brother.'},
+  {w:'neat',es:'ordenado/a, pulcro/a',c:'neater',s:'neatest',cat:'des',ex:'Her handwriting was neater than anyone in class.'},
+  {w:'new',es:'nuevo/a',c:'newer',s:'newest',cat:'des',ex:'The newest edition has updated ICFES practice tests.'},
+  {w:'nice',es:'simpático/a, agradable',c:'nicer',s:'nicest',cat:'car',ex:'This town is nicer than I remembered.'},
+  {w:'noisy',es:'ruidoso/a',c:'noisier',s:'noisiest',cat:'des',ex:'The city center is noisier than the countryside.'},
+  {w:'odd',es:'raro/a, extraño/a',c:'odder',s:'oddest',cat:'des',ex:'That was the oddest question on the test.'},
+  {w:'old',es:'viejo/a, antiguo/a',c:'older',s:'oldest',cat:'fis',ex:'Cartagena is one of the oldest cities in América.'},
+  {w:'plain',es:'sencillo/a, claro/a',c:'plainer',s:'plainest',cat:'des',ex:'Her style is plainer than her sister\'s.'},
+  {w:'polite',es:'educado/a, cortés',c:'more polite',s:'most polite',cat:'car',ex:'She was more polite than the other candidates.'},
+  {w:'poor',es:'pobre',c:'poorer',s:'poorest',cat:'cal',ex:'Rural regions are often poorer than urban ones.'},
+  {w:'popular',es:'popular',c:'more popular',s:'most popular',cat:'cal',ex:'English is more popular as a second language now.'},
+  {w:'pretty',es:'bonito/a, lindo/a',c:'prettier',s:'prettiest',cat:'fis',ex:'The village square is prettier in spring.'},
+  {w:'proud',es:'orgulloso/a',c:'prouder',s:'proudest',cat:'emo',ex:'Her parents were prouder than ever at graduation.'},
+  {w:'pure',es:'puro/a',c:'purer',s:'purest',cat:'des',ex:'Mountain water is purer than city tap water.'},
+  {w:'quick',es:'rápido/a',c:'quicker',s:'quickest',cat:'des',ex:'This method is quicker than the traditional one.'},
+  {w:'quiet',es:'tranquilo/a, silencioso/a',c:'quieter',s:'quietest',cat:'des',ex:'The library is quieter than the cafeteria.'},
+  {w:'rare',es:'raro/a, escaso/a',c:'rarer',s:'rarest',cat:'des',ex:'This species is rarer than scientists believed.'},
+  {w:'rich',es:'rico/a, abundante',c:'richer',s:'richest',cat:'cal',ex:'Colombia is one of the richest countries in biodiversity.'},
+  {w:'rough',es:'áspero/a, rugoso/a',c:'rougher',s:'roughest',cat:'des',ex:'The mountain path was rougher after the rain.'},
+  {w:'rude',es:'maleducado/a, grosero/a',c:'ruder',s:'rudest',cat:'car',ex:'That was the rudest response in the whole debate.'},
+  {w:'sad',es:'triste',c:'sadder',s:'saddest',cat:'emo',ex:'He felt sadder when he heard the final score.'},
+  {w:'safe',es:'seguro/a',c:'safer',s:'safest',cat:'cal',ex:'This route is safer than the mountain road.'},
+  {w:'sane',es:'cuerdo/a, sensato/a',c:'saner',s:'sanest',cat:'car',ex:'Her plan was saner than the one proposed before.'},
+  {w:'scary',es:'espantoso/a, aterrador/a',c:'scarier',s:'scariest',cat:'emo',ex:'The final exam felt scarier than the practice test.'},
+  {w:'shallow',es:'superficial, poco profundo',c:'shallower',s:'shallowest',cat:'des',ex:'The river is shallower here than near the source.'},
+  {w:'sharp',es:'afilado/a, agudo/a',c:'sharper',s:'sharpest',cat:'des',ex:'Her analytical skills grew sharper with practice.'},
+  {w:'short',es:'corto/a, bajo/a',c:'shorter',s:'shortest',cat:'fis',ex:'The shortest path goes through the valley.'},
+  {w:'shy',es:'tímido/a',c:'shyer',s:'shyest',cat:'car',ex:'She was shyer in large groups than in small ones.'},
+  {w:'silly',es:'tonto/a',c:'sillier',s:'silliest',cat:'car',ex:'That was a sillier mistake than the first one.'},
+  {w:'simple',es:'sencillo/a, fácil',c:'simpler',s:'simplest',cat:'cal',ex:'The simplest solution is often the most effective.'},
+  {w:'sincere',es:'sincero/a, genuino/a',c:'sincerer',s:'sincerest',cat:'car',ex:'Her apology was sincerer than the one before.'},
+  {w:'skinny',es:'flaco/a, delgado/a',c:'skinnier',s:'skinniest',cat:'fis',ex:'The stray cat was skinnier than a healthy one.'},
+  {w:'sleepy',es:'soñoliento/a',c:'sleepier',s:'sleepiest',cat:'emo',ex:'Students grew sleepier during the last period.'},
+  {w:'slim',es:'delgado/a, fino/a',c:'slimmer',s:'slimmest',cat:'fis',ex:'She is slimmer now than she was a year ago.'},
+  {w:'slow',es:'lento/a',c:'slower',s:'slowest',cat:'des',ex:'Rural internet is slower than city connections.'},
+  {w:'small',es:'pequeño/a',c:'smaller',s:'smallest',cat:'fis',ex:'This town is smaller than the one we visited.'},
+  {w:'smart',es:'listo/a, inteligente',c:'smarter',s:'smartest',cat:'car',ex:'She worked smarter, not just harder, for the exam.'},
+  {w:'smooth',es:'liso/a, suave',c:'smoother',s:'smoothest',cat:'des',ex:'The highway surface is smoother than the old road.'},
+  {w:'soft',es:'blando/a, suave',c:'softer',s:'softest',cat:'des',ex:'The new mattress is softer than the previous one.'},
+  {w:'sour',es:'agrio/a, ácido/a',c:'sourer',s:'sourest',cat:'des',ex:'Lemon is sourer than orange.'},
+  {w:'spicy',es:'picante, especiado/a',c:'spicier',s:'spiciest',cat:'des',ex:'Ají is spicier than black pepper.'},
+  {w:'steep',es:'empinado/a',c:'steeper',s:'steepest',cat:'des',ex:'The Andes roads are steeper than Amazonian trails.'},
+  {w:'stingy',es:'tacaño/a',c:'stingier',s:'stingiest',cat:'car',ex:'He was stingier than anyone expected.'},
+  {w:'strange',es:'raro/a, extraño/a',c:'stranger',s:'strangest',cat:'des',ex:'That was the strangest question on the reading test.'},
+  {w:'strict',es:'estricto/a, rígido/a',c:'stricter',s:'strictest',cat:'car',ex:'The new supervisor was stricter than the previous one.'},
+  {w:'strong',es:'fuerte, sólido/a',c:'stronger',s:'strongest',cat:'fis',ex:'Regular exercise makes you stronger over time.'},
+  {w:'sunny',es:'soleado/a, radiante',c:'sunnier',s:'sunniest',cat:'cli',ex:'Cartagena is sunnier than Bogotá.'},
+  {w:'sweet',es:'dulce',c:'sweeter',s:'sweetest',cat:'des',ex:'Mandarins are sweeter than lemons.'},
+  {w:'tall',es:'alto/a',c:'taller',s:'tallest',cat:'fis',ex:'He is the tallest player on the basketball team.'},
+  {w:'tasty',es:'sabroso/a, apetitoso/a',c:'tastier',s:'tastiest',cat:'des',ex:'Homemade food is tastier than fast food.'},
+  {w:'thick',es:'grueso/a, espeso/a',c:'thicker',s:'thickest',cat:'des',ex:'This dictionary is thicker than the vocabulary guide.'},
+  {w:'thin',es:'delgado/a, fino/a',c:'thinner',s:'thinnest',cat:'fis',ex:'The thinner version of the book is easier to carry.'},
+  {w:'thirsty',es:'sediento/a',c:'thirstier',s:'thirstiest',cat:'emo',ex:'Athletes get thirstier during intense training.'},
+  {w:'tiny',es:'diminuto/a, minúsculo/a',c:'tinier',s:'tiniest',cat:'fis',ex:'The tiniest details matter in writing comprehension.'},
+  {w:'tired',es:'cansado/a',c:'more tired',s:'most tired',cat:'emo',ex:'She was more tired after the marathon study session.'},
+  {w:'tough',es:'duro/a, resistente',c:'tougher',s:'toughest',cat:'des',ex:'The ICFES questions are tougher in section three.'},
+  {w:'true',es:'verdadero/a, leal',c:'truer',s:'truest',cat:'car',ex:'Her account was truer than the original report.'},
+  {w:'ugly',es:'feo/a',c:'uglier',s:'ugliest',cat:'fis',ex:'The abandoned building is the ugliest in the block.'},
+  {w:'warm',es:'cálido/a, templado/a',c:'warmer',s:'warmest',cat:'cli',ex:'The coast is warmer than the highlands all year.'},
+  {w:'weak',es:'débil, flojo/a',c:'weaker',s:'weakest',cat:'fis',ex:'His weakest skill is listening comprehension.'},
+  {w:'wealthy',es:'rico/a, pudiente',c:'wealthier',s:'wealthiest',cat:'cal',ex:'Urban families are wealthier on average than rural ones.'},
+  {w:'weird',es:'raro/a, extraño/a',c:'weirder',s:'weirdest',cat:'des',ex:'That grammar rule is one of the weirdest in English.'},
+  {w:'wet',es:'mojado/a, húmedo/a',c:'wetter',s:'wettest',cat:'cli',ex:'The Amazon is wetter than any other region.'},
+  {w:'wide',es:'ancho/a, extenso/a',c:'wider',s:'widest',cat:'fis',ex:'The main corridor is wider than the side halls.'},
+  {w:'wild',es:'salvaje, descontrolado/a',c:'wilder',s:'wildest',cat:'des',ex:'The Orinoco region is wilder than the central valleys.'},
+  {w:'windy',es:'ventoso/a',c:'windier',s:'windiest',cat:'cli',ex:'The páramo is windier than any other biome.'},
+  {w:'wise',es:'sabio/a, prudente',c:'wiser',s:'wisest',cat:'car',ex:'She became wiser after years of teaching experience.'},
+  {w:'worthy',es:'digno/a',c:'worthier',s:'worthiest',cat:'car',ex:'Her project was worthier of the prize than the rest.'},
+  {w:'young',es:'joven',c:'younger',s:'youngest',cat:'fis',ex:'The youngest candidate won the science fair.'},
+];
+
+/* ── CATEGORÍAS CON ICONOS ─────────────────── */
+const VC={mov:{i:'🏃',l:'Movimiento'},fis:{i:'🔨',l:'Acción Física'},com:{i:'🗣️',l:'Comunicación'},men:{i:'🧠',l:'Mental / Percepción'},cot:{i:'🏠',l:'Vida Cotidiana'}};
+const AC={emo:{i:'💭',l:'Emociones'},fis:{i:'📐',l:'Físico / Tamaño'},car:{i:'🧍',l:'Carácter'},cli:{i:'🌤️',l:'Clima / Ambiente'},cal:{i:'⭐',l:'Calidad / Valor'},des:{i:'🔷',l:'Descripción'}};
+
+/* ── ESTADO ────────────────────────────────── */
+let S={sec:'v',mode:'study',q:'',cat:'all',fd:[],fi:0,ff:false,qt:'ps',qd:[],qi:0,qs:0,qa:false,qsel:null,qdn:false};
+
+/* ── HELPERS ───────────────────────────────── */
+const shuf=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=0|Math.random()*(i+1);[b[i],b[j]]=[b[j],b[i]];}return b;};
+const D=()=>S.sec==='v'?VERBS:ADJS;
+const C=()=>S.sec==='v'?VC:AC;
+const sc=()=>S.sec==='v'?'v':'a'; // section color suffix
+const filtered=()=>{
+  let d=D();
+  if(S.cat!=='all') d=d.filter(x=>x.cat===S.cat);
+  if(S.q){const q=S.q;d=S.sec==='v'?d.filter(x=>x.b.includes(q)||x.es.includes(q)||x.ps.includes(q)||x.pp.includes(q)):d.filter(x=>x.w.includes(q)||x.es.includes(q)||x.c.includes(q)||x.s.includes(q));}
+  return d;
+};
+
+/* ── SWITCH ────────────────────────────────── */
+function setSec(s){
+  S.sec=s;S.cat='all';S.q='';
+  S.fd=[];S.fi=0;S.ff=false;
+  S.qd=[];S.qi=0;S.qs=0;S.qa=false;S.qsel=null;S.qdn=false;
+  const c=sc();
+  document.querySelectorAll('.stab').forEach(b=>b.classList.remove('av','aa'));
+  document.getElementById('tab-'+s).classList.add(c==='v'?'av':'aa');
+  document.querySelectorAll('.mbtn').forEach(b=>{b.classList.remove('av','aa');if(b.id==='mb-'+S.mode)b.classList.add(c==='v'?'av':'aa');});
+  render();
+}
+function setMode(m){
+  S.mode=m;
+  S.fd=[];S.fi=0;S.ff=false;
+  S.qd=[];S.qi=0;S.qs=0;S.qa=false;S.qsel=null;S.qdn=false;
+  const c=sc();
+  document.querySelectorAll('.mbtn').forEach(b=>b.classList.remove('av','aa'));
+  document.getElementById('mb-'+m).classList.add(c==='v'?'av':'aa');
+  render();
+}
+function init(){
+  document.getElementById('tab-v').classList.add('av');
+  document.getElementById('mb-study').classList.add('av');
+  render();
+}
+
+/* ── RENDER ────────────────────────────────── */
+function render(){
+  const el=document.getElementById('mc');
+  el.innerHTML=S.mode==='study'?rStudy():S.mode==='flash'?rFlash():rQuiz();
+  document.querySelectorAll('.pill[data-cat]').forEach(p=>{p.onclick=()=>{S.cat=p.dataset.cat;render();};});
+}
+
+/* ── MODO ESTUDIAR ─────────────────────────── */
+function rStudy(){
+  const c=sc(),all=filtered(),total=D().length,cats=C();
+  let pills=`<button class="pill ${S.cat==='all'?'o'+c:''}" data-cat="all"><span class="pi">📋</span>Todos (${total})</button>`;
+  for(const[k,v] of Object.entries(cats)){
+    const cnt=D().filter(x=>x.cat===k).length;
+    pills+=`<button class="pill ${S.cat===k?'o'+c:''}" data-cat="${k}"><span class="pi">${v.i}</span>${v.l} (${cnt})</button>`;
+  }
+  let cards=all.length===0?'<div class="empty">Sin resultados. Intenta otra búsqueda.</div>':all.map(x=>S.sec==='v'?rVC(x):rAC(x)).join('');
+  return`
+    <div class="tbar"><div class="tbar-in"><input class="srch s${c}" id="si" placeholder="Buscar palabra, traducción o forma…" value="${S.q}" oninput="onSrch(this.value)"></div></div>
+    <div class="pills-wrap"><div class="pills">${pills}</div></div>
+    <div class="sbar"><div class="sbar-in">Mostrando <b>${all.length}</b> de <b>${total}</b> entradas</div></div>
+    <div class="content"><div class="grid">${cards}</div></div>`;
+}
+function rVC(v){
+  const ci=VC[v.cat]||{i:'📌',l:v.cat};
+  return`<div class="vcard tv"><span class="cat-badge cbv"><span class="bi">${ci.i}</span>${ci.l}</span>
+    <div class="card-top"><div><div class="cword tv">${v.b}<span class="ctag tv">verbo</span></div><div class="ctrans">${v.es}</div></div></div>
+    <div class="forms3">
+      <div class="fbox"><span class="flbl">Base Form</span><span class="fval fv">${v.b}</span></div>
+      <div class="fbox"><span class="flbl">Past Simple</span><span class="fval fg">${v.ps}</span></div>
+      <div class="fbox"><span class="flbl">Past Participle</span><span class="fval fa">${v.pp}</span></div>
+    </div>
+    <div class="cex">${v.ex}</div></div>`;
+}
+function rAC(a){
+  const ci=AC[a.cat]||{i:'📌',l:a.cat};
+  return`<div class="vcard ta"><span class="cat-badge cba"><span class="bi">${ci.i}</span>${ci.l}</span>
+    <div class="card-top"><div><div class="cword ta">${a.w}<span class="ctag ta">adj.</span></div><div class="ctrans">${a.es}</div></div></div>
+    <div class="forms2">
+      <div class="fbox"><span class="flbl">Comparative</span><span class="fval fa">${a.c}</span></div>
+      <div class="fbox"><span class="flbl">Superlative</span><span class="fval fg">${a.s}</span></div>
+    </div>
+    <div class="cex">${a.ex}</div></div>`;
+}
+
+/* ── FLASHCARDS ─────────────────────────────── */
+function rFlash(){
+  const c=sc();
+  if(!S.fd.length){S.fd=shuf(D());S.fi=0;S.ff=false;}
+  const item=S.fd[S.fi];
+  const ci=(S.sec==='v'?VC:AC)[item.cat]||{i:'📌',l:''};
+  let back=S.sec==='v'
+    ?`<div class="fc-hint">📋 Formas verbales</div>
+       <div class="fc-rows">
+         <div class="fc-row"><span class="fc-rlbl">🔤 Base Form</span><span class="fc-rval">${item.b}</span></div>
+         <div class="fc-row"><span class="fc-rlbl">⏱️ Past Simple</span><span class="fc-rval">${item.ps}</span></div>
+         <div class="fc-row"><span class="fc-rlbl">✅ Past Participle</span><span class="fc-rval">${item.pp}</span></div>
+       </div><div class="fc-ex">${item.ex}</div>`
+    :`<div class="fc-hint">📊 Formas comparativas</div>
+       <div class="fc-rows">
+         <div class="fc-row"><span class="fc-rlbl">🔤 Adjective</span><span class="fc-rval">${item.w}</span></div>
+         <div class="fc-row"><span class="fc-rlbl">↔️ Comparative</span><span class="fc-rval">${item.c}</span></div>
+         <div class="fc-row"><span class="fc-rlbl">🏆 Superlative</span><span class="fc-rval">${item.s}</span></div>
+       </div><div class="fc-ex">${item.ex}</div>`;
+  const fw=S.sec==='v'?item.b:item.w;
+  return`<div class="fc-page"><div class="fc-wrap">
+    <div class="fc-prog">Tarjeta <b>${S.fi+1}</b> de ${S.fd.length} · ${ci.i} ${ci.l}</div>
+    <div class="fc-scene" onclick="flipCard()">
+      <div class="fc-inner ${S.ff?'flip':''}" id="fci">
+        <div class="fc-face fc-front s${c}">
+          <div class="fc-hint">toca para ver las formas</div>
+          <div class="fc-word s${c}">${fw}</div>
+          <div class="fc-sub">${item.es}</div>
+          <div class="fc-tap">↕ toca la tarjeta</div>
+        </div>
+        <div class="fc-face fc-back s${c}">${back}</div>
+      </div>
+    </div>
+    <div class="fc-nav">
+      <button class="nav-btn n${c}" onclick="fcN(-1)">←</button>
+      <span class="fc-cnt">${S.fi+1} / ${S.fd.length}</span>
+      <button class="nav-btn n${c}" onclick="fcN(1)">→</button>
+    </div>
+    <button class="shuf" onclick="fcS()">🔀 Mezclar mazo</button>
+  </div></div>`;
+}
+
+/* ── QUIZ ─────────────────────────────────── */
+function bQD(){S.qd=shuf(D()).slice(0,20);S.qi=0;S.qs=0;S.qa=false;S.qsel=null;S.qdn=false;}
+function rQuiz(){
+  const c=sc();
+  if(!S.qd.length) bQD();
+  if(S.qdn) return rRes();
+  const q=S.qd[S.qi];
+  if(!q){S.qdn=true;return rRes();}
+  const tHtml=S.sec==='v'
+    ?`<div class="q-tsel"><button class="qtb ${S.qt==='ps'?'av':''}" onclick="sQT('ps')">⏱️ Past Simple</button><button class="qtb ${S.qt==='pp'?'av':''}" onclick="sQT('pp')">✅ Past Participle</button></div>`
+    :`<div class="q-tsel"><button class="qtb ${S.qt==='comp'?'aa':''}" onclick="sQT('comp')">↔️ Comparative</button><button class="qtb ${S.qt==='sup'?'aa':''}" onclick="sQT('sup')">🏆 Superlative</button></div>`;
+  const qw=S.sec==='v'?q.b:q.w;
+  const lbl=S.sec==='v'?(S.qt==='ps'?'¿Cuál es el Past Simple de?':'¿Cuál es el Past Participle de?'):(S.qt==='comp'?'¿Cuál es el Comparative de?':'¿Cuál es el Superlative de?');
+  const cor=S.sec==='v'?(S.qt==='ps'?q.ps:q.pp):(S.qt==='comp'?q.c:q.s);
+  const w3=shuf(D().filter(x=>x!==q)).slice(0,3).map(x=>S.sec==='v'?(S.qt==='ps'?x.ps:x.pp):(S.qt==='comp'?x.c:x.s));
+  const opts=shuf([cor,...w3]);
+  let oh='';
+  opts.forEach(o=>{
+    let cls=`qopt s${c}`;
+    if(S.qa){if(o===cor)cls+=' correct';else if(o===S.qsel)cls+=' wrong';}
+    const safe=o.replace(/'/g,"\\'"),csafe=cor.replace(/'/g,"\\'");
+    oh+=`<button class="${cls}" ${S.qa?'disabled':''} onclick="aQ('${safe}','${csafe}')">${o}</button>`;
+  });
+  let fb='<div class="q-fb"></div>';
+  if(S.qa) fb=S.qsel===cor?`<div class="q-fb fb-ok">✅ ¡Correcto! La forma es: <strong>${cor}</strong></div>`:`<div class="q-fb fb-er">❌ La respuesta correcta es: <strong>${cor}</strong></div>`;
+  const pct=(S.qi/S.qd.length)*100;
+  const btn=S.qi<S.qd.length-1?'Siguiente →':'Ver resultados 🏆';
+  return`<div class="q-page"><div class="q-in">
+    <div class="q-top"><span>Pregunta ${S.qi+1} / ${S.qd.length}</span><span class="q-sc s${c}">✓ ${S.qs} correctas</span></div>
+    <div class="q-pb"><div class="q-pbf s${c}" style="width:${pct}%"></div></div>
+    ${tHtml}
+    <div class="q-card s${c}">
+      <div class="q-qlbl">${lbl}</div>
+      <div class="q-qw s${c}">${qw}</div>
+      <div class="q-qh">${q.es}</div>
+    </div>
+    <div class="q-opts">${oh}</div>
+    ${fb}
+    ${S.qa?`<button class="qnext s${c}" onclick="nQ()">${btn}</button>`:''}
+  </div></div>`;
+}
+function rRes(){
+  const t=S.qd.length,sc2=S.qs,p=Math.round(sc2/t*100);
+  const[msg,sub]=p>=90?['🏆 ¡Sobresaliente!','Dominas este vocabulario. ¡Listo para el ICFES!']:p>=70?['💪 ¡Muy bien!','Buen desempeño. Repasa los errores con flashcards.']:p>=50?['📚 Bien encaminado','Sigue practicando. Usa el modo Estudiar y Flashcards.']:['🔄 Sigue intentando','Estudia con las tarjetas y vuelve a intentarlo.'];
+  return`<div class="q-page"><div class="q-in"><div class="res">
+    <div class="res-c"><div class="res-n">${sc2}</div><div class="res-d">de ${t} · ${p}%</div></div>
+    <div class="res-msg">${msg}</div><div class="res-sub">${sub}</div>
+    <button class="res-btn" onclick="rstQ()">🔄 Intentar de nuevo</button>
+  </div></div></div>`;
+}
+
+/* ── ACCIONES ─────────────────────────────── */
+function onSrch(v){S.q=v.trim().toLowerCase();render();}
+function flipCard(){S.ff=!S.ff;const el=document.getElementById('fci');if(el)el.classList.toggle('flip',S.ff);}
+function fcN(d){if(!S.fd.length)S.fd=shuf(D());S.fi=(S.fi+d+S.fd.length)%S.fd.length;S.ff=false;render();}
+function fcS(){S.fd=shuf(D());S.fi=0;S.ff=false;render();}
+function sQT(t){S.qt=t;bQD();render();}
+function aQ(sel,cor){if(S.qa)return;S.qa=true;S.qsel=sel;if(sel===cor)S.qs++;render();}
+function nQ(){S.qi++;S.qa=false;S.qsel=null;if(S.qi>=S.qd.length)S.qdn=true;render();}
+function rstQ(){bQD();render();}
+
+init();
+</script>
+</body>
+</html>
